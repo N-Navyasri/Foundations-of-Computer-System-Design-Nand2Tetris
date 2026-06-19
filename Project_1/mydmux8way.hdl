@@ -1,0 +1,29 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/1/DMux8Way.hdl
+/**
+ * 8-way demultiplexor:
+ * [a, b, c, d, e, f, g, h] = [in, 0,  0,  0,  0,  0,  0,  0] if sel = 000
+ *                            [0, in,  0,  0,  0,  0,  0,  0] if sel = 001
+ *                            [0,  0, in,  0,  0,  0,  0,  0] if sel = 010
+ *                            [0,  0,  0, in,  0,  0,  0,  0] if sel = 011
+ *                            [0,  0,  0,  0, in,  0,  0,  0] if sel = 100
+ *                            [0,  0,  0,  0,  0, in,  0,  0] if sel = 101
+ *                            [0,  0,  0,  0,  0,  0, in,  0] if sel = 110
+ *                            [0,  0,  0,  0,  0,  0,  0, in] if sel = 111
+ */
+CHIP mydmux8way {
+    IN in, sel[3];
+    OUT a, b, c, d, e, f, g, h;
+
+    PARTS:
+    mydmux(in=in,sel=sel[2],a=out1,b=out2);
+    mydmux(in=out1,sel=sel[1],a=o1,b=o2);
+    mydmux(in=o1,sel=sel[0],a=a,b=b);
+    mydmux(in=o2,sel=sel[0],a=c,b=d);
+    mydmux(in=out2,sel=sel[1],a=o3,b=o4);
+    mydmux(in=o3,sel=sel[0],a=e,b=f);
+    mydmux(in=o4,sel=sel[0],a=g,b=h);
+    
+}

@@ -1,0 +1,121 @@
+class Main {
+	 static bool run;
+   function void printgrid(Array curr){
+   	var int i;
+   	var int y;
+   	var int z;
+   	var int u;
+   	let i=1;
+   	while(i<10){
+   		do Output.printString(" ");
+   		if(curr[i-1]=-1){
+   			do Output.printString(" ");
+   		}
+   		if(~(curr[i-1]=-1)){
+   			do Output.printInt(curr[i-1]);
+   		}
+   		do Output.printString(" ");
+   		let y=Math.divide(i,3);
+   		let z=i-Math.multiply(y,3);
+   		if(z=0){
+   			do Output.println();
+   			do Output.printString("-----------");
+   			do Output.println();
+   		}
+   		if(~(z=0)){
+   			do Output.printString("|");
+   		}
+   		let i=i+1;
+   	}
+   	let i=1;
+   	while(i<8){
+   		if((curr[i-1]=curr[i]) & ~(curr[i-1]=-1)){
+   			if((curr[i]=curr[i+1])){
+   				//do Output.printString("1");
+   				let run=false;
+   				return;
+   			}
+   		}
+		let i=i+3;
+   	}
+   	let i=1;
+   	while(i<4){
+   		if((curr[i-1]=curr[i+2]) & ~(curr[i-1]=-1)){
+   			if((curr[i+2]=curr[i+5])){
+   			//do Output.printString("4");
+   				let run=false;
+   				return;
+   			}
+   		}
+		let i=i+1;
+   	}
+   	if((curr[0]=curr[4]) & ~(curr[0]=-1)){
+   		if((curr[4]=curr[8])){
+   		//do Output.printString("3");
+   			let run=false;
+   			return;
+   		}
+   	}
+   	if((curr[2]=curr[4]) & ~(curr[2]=-1)){
+   		if((curr[4]=curr[6])){
+   		//do Output.printString("2");
+   		let run=false;
+   		return;
+   		}
+   	}
+   	return;
+   }
+   function void main() { 
+      var Array curr;
+      var int i;
+      var int user;
+      var int turn;
+      var int y;
+      var int z1;
+      var int i1;
+      
+      do Output.printString("Welcome to the Game !!");
+      do Output.println();
+
+      let curr = Array.new(9);
+      let i = 0;
+      let turn=0;
+      let run = true;
+
+      while (i < 9) {
+         let curr[i] = -1;
+         let i = i + 1;
+      }
+	while(run){
+		let y=Math.divide(turn,2);
+		let z1 = turn - Math.multiply(y,2);
+		if(z1=0){
+			let user = Keyboard.readInt("Give your grid Number :");
+		 	do Screen.clearScreen();
+		 	do Output.moveCursor(0, 0);
+
+			let curr[user-1]=0;
+		}
+		if(~(z1=0)){
+			let i1=0;
+			while(i1<9){
+				if(curr[i1]=-1){
+					let curr[i1]=1;
+					let i1=9;
+				}
+				let i1=i1+1;
+			}
+			 do Screen.clearScreen();
+			 do Output.moveCursor(0, 0);
+
+			 do Output.printString("Computers move !");
+			 do Output.println();
+		}
+		let turn = turn+1;
+		
+		do Main.printgrid(curr);
+	}
+	do Output.printString("Game ended ");
+      return;
+   }
+}

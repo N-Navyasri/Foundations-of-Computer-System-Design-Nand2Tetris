@@ -1,0 +1,128 @@
+class Memory {
+
+    static Array ram;       
+    static int freeList;     
+    static int HEAP_START;
+    static int HEAP_END;
+
+    function void init() {
+        var int heapSize;
+        var int first;
+
+        let ram = 0;              
+        let HEAP_START = 2048;     
+        let HEAP_END   = 16384;    
+        let heapSize = HEAP_END - HEAP_START;
+
+        let freeList = HEAP_START;
+        let first = freeList;
+
+        let ram[first] = heapSize;     
+        let ram[first + 1] = 0;         
+        return;
+    }
+
+    function int peek(int address) {
+        return ram[address];
+    }
+
+    function void poke(int address, int value) {
+        let ram[address] = value;
+        return;
+    }
+
+   
+    function Array alloc(int size) {
+        var int reqSize;   
+        var int prev;
+        var int curr;
+        var int currSize;
+        var int next;
+        var int rem;
+        var int allocAddr;
+
+        let reqSize = size + 2; 
+
+        let prev = 0;
+        let curr = freeList;
+
+        while (~(curr = 0)) {
+            let currSize = ram[curr];       
+
+            if ((currSize < reqSize) = 0) {
+
+                if (currSize = reqSize) {
+                    let next = ram[curr + 1];
+                    if (prev = 0) {
+                        let freeList = next;
+                    } else {
+                        let ram[prev + 1] = next;
+                    }
+                    let allocAddr = curr + 2; 
+                    return allocAddr;
+                }
+
+                let next = ram[curr + 1];
+                let rem = curr + reqSize;            
+                let ram[rem] = currSize - reqSize; 
+                let ram[rem + 1] = next;             
+
+                if (prev = 0) {
+                    let freeList = rem;
+                } else {
+                    let ram[prev + 1] = rem;
+                }
+
+                let ram[curr] = reqSize;
+                let allocAddr = curr + 2;
+                return allocAddr;
+            }
+
+            let prev = curr;
+            let curr = ram[curr + 1];
+        }
+
+        return 0;
+    }
+
+    
+    function void deAlloc(Array object) {
+        var int addr;     
+        var int size;
+        var int prev;
+        var int next;
+
+        let addr = object - 2;     
+        let size = ram[addr];
+
+        let prev = 0;
+        let next = freeList;
+
+        while ((((next = next) = 0) = 0) & (next < addr)) {
+            let prev = next;
+            let next = ram[next + 1];
+        }
+
+       
+        if (~(prev = 0) & ((prev + ram[prev]) = addr)) {
+            let ram[prev] = ram[prev] + size;
+            let addr = prev;
+        } else {
+            let ram[addr + 1] = next;
+            if (prev = 0) {
+                let freeList = addr;
+            } else {
+                let ram[prev + 1] = addr;
+            }
+        }
+
+        if (~(next = 0) & ((addr + ram[addr]) = next)) {
+            let ram[addr] = ram[addr] + ram[next];
+            let ram[addr + 1] = ram[next + 1];
+        }
+
+        return;
+    }
+
+}
+
